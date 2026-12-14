@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Career Orbit</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #08091b;
+            color: #f5f4ff;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 20%, #5424a52c, transparent 35%),
+                radial-gradient(circle at 85% 75%, #00c8ff20, transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            border-bottom: 1px solid #ffffff12;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            color: #9d8aff;
+            font-size: 23px;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            color: #c8c5e4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #45dfff;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 1150px;
+            margin: 65px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            color: #45dfff;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #a58aff;
+        }
+
+        .subtitle {
+            color: #aaa8c8;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .career-card {
+            position: relative;
+            padding: 30px;
+            border: 1px solid #7770b044;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #171831, #101126);
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .career-card:hover {
+            transform: translateY(-7px);
+            border-color: #55dfff;
+            box-shadow: 0 12px 35px #00c8ff16;
+        }
+
+        .career-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #8b6cff20;
+            color: #61ddff;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .career-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .career-card p {
+            color: #aaa9c7;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .skill-label {
+            color: #55dfff;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .skills span {
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #29264a;
+            color: #d4d0ff;
+            font-size: 11px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #08091b;
+            background: linear-gradient(90deg, #9a7aff, #45dfff);
+            padding: 11px 19px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .explore-btn:hover {
+            box-shadow: 0 0 20px #45dfff55;
+        }
+
+        .bottom-note {
+            text-align: center;
+            color: #8f8da9;
+            font-size: 13px;
+            margin-top: 45px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 700px) {
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 90%;
+                margin-top: 45px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">AURVEX</div>
+        <a href="/">← Back to Home</a>
+    </nav>
+
+    <main class="container">
+
+        <header class="heading">
+            <div class="eyebrow">CAREER ORBIT / EXPLORE YOUR FUTURE</div>
+            <h1>Choose Your <span>Orbit</span></h1>
+            <p class="subtitle">
+                Explore technology career paths, understand their essential
+                skills, and discover where your potential can take you.
+            </p>
+        </header>
+
+<section class="recommendation-panel">
+    <h2>Discover Your Career Match</h2>
+    <p>Enter your skills and interests to discover suitable career paths.</p>
+
+    <label for="studentSkills">Your Skills (comma-separated)</label>
+    <input
+        type="text"
+        id="studentSkills"
+        placeholder="Example: Python, SQL, Excel"
+    >
+
+    <label for="studentInterests">Your Interests (comma-separated)</label>
+    <input
+        type="text"
+        id="studentInterests"
+        placeholder="Example: Data Analysis, AI"
+    >
+
+    <button type="button" id="recommendButton">
+        FIND MY CAREER MATCH
+    </button>
+
+    <div id="recommendationResult"></div>
+</section>
+
+        <section class="career-grid">
+
+            <article class="career-card">
+                <div class="career-icon">⌘</div>
+                <h2>Python Developer</h2>
+                <p>
+                    Build applications, automate tasks, and create useful
+                    software solutions using Python.
+                </p>
+                <div class="skill-label">CORE SKILLS</div>
+                <div class="skills">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>SQL</span>
+                    <span>Git</span>
+                </div>
+                <a href="/scanner" class="explore-btn">Explore Skills →</a>
+            </article>
+
+            <article class="career-card">
+                <div class="career-icon">✧</div>
+                <h2>AI Engineer</h2>
+                <p>
+                    Explore artificial intelligence and machine learning
+                    to develop intelligent applications.
+                </p>
+                <div class="skill-label">CORE SKILLS</div>
+                <div class="skills">
+                    <span>Python</span>
+                    <span>Artificial Intelligence</span>
+                    <span>Machine Learning</span>
+                    <span>Data Analysis</span>
+                </div>
+                <a href="/scanner" class="explore-btn">Explore Skills →</a>
+            </article>
+
+            <article class="career-card">
+                <div class="career-icon">⌘</div>
+                <h2>Web Developer</h2>
+                <p>
+                    Create interactive websites and digital experiences
+                    using modern web technologies.
+                </p>
+                <div class="skill-label">CORE SKILLS</div>
+                <div class="skills">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>React</span>
+                </div>
+                <a href="/scanner" class="explore-btn">Explore Skills →</a>
+            </article>
+
+            <article class="career-card">
+                <div class="career-icon">◈</div>
+                <h2>Data Analyst</h2>
+                <p>
+                    Transform raw information into meaningful insights
+                    using data analysis and visualization.
+                </p>
+                <div class="skill-label">CORE SKILLS</div>
+                <div class="skills">
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>Excel</span>
+                    <span>Data Analysis</span>
+                </div>
+                <a href="/scanner" class="explore-btn">Explore Skills →</a>
+            </article>
+
+        </section>
+
+        <p class="bottom-note">
+            Your career journey starts with understanding your skills.<br>
+            Discover your next dimension with AURVEX.
+        </p>
+
+    </main>
+
+<script>
+document.getElementById("recommendButton").addEventListener("click", async function () {
+
+    const skills = document.getElementById("studentSkills").value;
+    const interests = document.getElementById("studentInterests").value;
+    const result = document.getElementById("recommendationResult");
+
+    if (!skills.trim() && !interests.trim()) {
+        result.innerHTML = "Please enter at least one skill or interest.";
+        return;
+    }
+
+    result.innerHTML = "Analyzing your skills and interests...";
+
+    try {
+        const response = await fetch("/api/recommend-careers", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                skills: skills.split(","),
+                interests: interests.split(",")
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            result.textContent = data.message || "Unable to generate recommendations.";
+            return;
+        }
+
+        result.innerHTML = "<h3>Your Career Recommendations</h3>";
+
+        data.recommendations.forEach((item, index) => {
+
+            const card = document.createElement("div");
+            card.className = "recommendation-item";
+
+            const heading = document.createElement("h3");
+            heading.textContent = (index + 1) + ". " + item.career;
+
+            const score = document.createElement("p");
+            score.textContent = "Career Match: " + item.match_percentage + "%";
+
+            const matched = document.createElement("p");
+            matched.textContent = "Matched Skills: " +
+                (item.matched_skills.join(", ") || "None");
+
+            const missing = document.createElement("p");
+            missing.textContent = "Skills to Develop: " +
+                (item.missing_skills.join(", ") || "None");
+
+            const project = document.createElement("p");
+            project.textContent = "Suggested Project: " + item.recommended_project;
+
+            card.append(heading, score, matched, missing, project);
+            result.appendChild(card);
+        });
+
+    } catch (error) {
+        result.textContent = "Unable to connect to the server. Please try again.";
+    }
+});
+</script>
+```
+
+
+</body>
+</html>

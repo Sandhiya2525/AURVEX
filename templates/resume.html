@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Resume Intelligence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080817;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        nav {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #292747;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #a78bfa;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            color: #c9c5e8;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #42dfff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 55px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 38px;
+            color: #b9a4ff;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #aaa8c8;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: #121229;
+            border: 1px solid #39345f;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 25px rgba(132, 92, 255, 0.12);
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #d7d0ff;
+        }
+
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            background: #1d1b38;
+            color: white;
+            border: 1px solid #51477f;
+            border-radius: 9px;
+        }
+
+        .upload-box {
+            text-align: center;
+            padding: 25px;
+            border: 1px dashed #8170d9;
+            border-radius: 14px;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .upload-box p {
+            color: #aaa8c8;
+            margin-bottom: 18px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 14px 25px;
+            background: linear-gradient(90deg, #8762ff, #24c9e8);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .error {
+            color: #ff8585;
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .result-title {
+            color: #42dfff;
+            margin-bottom: 18px;
+        }
+
+        .percentage {
+            font-size: 38px;
+            color: #a78bfa;
+            margin: 15px 0;
+        }
+
+        .progress {
+            height: 13px;
+            background: #292747;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0 25px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #9675ff, #42dfff);
+            transition: width 1s ease;
+        }
+
+        .result-section {
+            margin-top: 25px;
+        }
+
+        .result-section h3 {
+            color: #b9a4ff;
+            margin-bottom: 12px;
+        }
+
+        .result-section p {
+            color: #c8c5df;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .plan-item {
+            padding: 12px;
+            background: #1d1b38;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .empty-message {
+            color: #aaa8c8;
+        }
+
+        .report-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 20px;
+            background: #292747;
+            border: 1px solid #8170d9;
+            border-radius: 8px;
+            color: #42dfff;
+            text-decoration: none;
+        }
+
+        .report-link:hover {
+            background: #39345f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #77748f;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">AURVEX</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/universe">Universe</a>
+        <a href="/career">Careers</a>
+        <a href="/missions">Missions</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Resume Intelligence</h1>
+        <p>
+            Discover your career readiness, identify skill gaps
+            and find your next learning direction.
+        </p>
+    </div>
+
+    <div class="panel">
+
+        <form action="/resume" method="POST" enctype="multipart/form-data">
+
+            <div class="field">
+                <label for="career_goal">Select Your Target Career</label>
+
+                <select name="career_goal" id="career_goal" required>
+                    <option value="">Choose a career</option>
+                    <option value="python">Python Developer</option>
+                    <option value="ai">AI Engineer</option>
+                    <option value="web">Web Developer</option>
+                    <option value="data">Data Analyst</option>
+                </select>
+            </div>
+
+            <div class="upload-box">
+                <div class="upload-icon">📄</div>
+
+                <p>Choose your resume in PDF or DOCX format.</p>
+
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf,.docx"
+                    required
+                >
+
+                <button type="submit">
+                    ANALYSE MY RESUME →
+                </button>
+            </div>
+
+        </form>
+
+        {% if error_message %}
+            <p class="error">{{ error_message }}</p>
+        {% endif %}
+
+    </div>
+
+    {% if analysis_done %}
+
+    <div class="panel">
+
+        <h2 class="result-title">YOUR RESUME ANALYSIS</h2>
+
+        <h3>{{ career_name }}</h3>
+
+        <div class="percentage">
+            {{ match_percentage }}% Match
+        </div>
+
+        <div class="progress">
+            <div
+                class="progress-bar"
+                id="progressBar"
+                data-progress="{{ match_percentage }}"
+            ></div>
+        </div>
+
+        <div class="result-section">
+            <h3>Detected Skills</h3>
+            <p>{{ detected_skills | join(", ") if detected_skills else "No skills detected." }}</p>
+        </div>
+
+        <div class="result-section">
+            <h3>Matched Skills</h3>
+            <p>{{ matched_skills | join(", ") if matched_skills else "No matching skills found." }}</p>
+        </div>
+
+        <div class="result-section">
+            <h3>Skills to Develop</h3>
+            <p>{{ missing_skills | join(", ") if missing_skills else "All required skills matched!" }}</p>
+        </div>
+
+        <div class="result-section">
+            <h3>Improvement Plan</h3>
+
+            {% for item in improvement_plan %}
+                <p class="plan-item">
+                    ✦ <strong>{{ item.skill }}:</strong> {{ item.tip }}
+                </p>
+            {% else %}
+                <p class="empty-message">
+                    No improvement suggestions available.
+                </p>
+            {% endfor %}
+        </div>
+
+        <div class="result-section">
+            <h3>Recommended Project</h3>
+            <p>{{ recommended_project }}</p>
+        </div>
+
+        <a href="/download-report" class="report-link">
+            DOWNLOAD PDF REPORT ↓
+        </a>
+
+        <p style="font-size:12px; color:#aaa8c8; margin-top:20px;">
+            This analysis uses keyword-based skill detection and
+            predefined career requirements. It is an initial guide,
+            not a professional qualification assessment.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 AURVEX | Your Potential. Your Next Dimension.
+</footer>
+
+<script>
+    const progressBar = document.getElementById("progressBar");
+
+    if (progressBar) {
+        const percentage = Number(progressBar.dataset.progress);
+
+        progressBar.style.width =
+            Math.max(0, Math.min(100, percentage)) + "%";
+    }
+</script>
+
+</body>
+</html>

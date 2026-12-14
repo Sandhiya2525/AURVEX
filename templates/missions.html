@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Learning Missions</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #08091b;
+            color: #f5f4ff;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 20%, #6736b52b, transparent 35%),
+                radial-gradient(circle at 85% 80%, #00cfff20, transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        nav {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff15;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            color: #a58aff;
+            letter-spacing: 3px;
+            font-size: 22px;
+        }
+
+        nav a {
+            color: #c7c4e4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1100px;
+            margin: 60px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            color: #50dfff;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 45px);
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #a58aff;
+        }
+
+        .subtitle {
+            color: #aaa8c8;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .mission-card {
+            background: linear-gradient(145deg, #191a37, #101126);
+            border: 1px solid #7770b055;
+            border-radius: 18px;
+            padding: 28px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-6px);
+            border-color: #50dfff;
+            box-shadow: 0 12px 35px #00cfff18;
+        }
+
+        .mission-number {
+            color: #50dfff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .mission-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .mission-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            margin-bottom: 13px;
+        }
+
+        .mission-card p {
+            color: #aaa8c8;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .mission-tag {
+            display: inline-block;
+            background: #29264a;
+            color: #bcb0ff;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .bottom-note {
+            text-align: center;
+            color: #8f8da9;
+            font-size: 13px;
+            margin-top: 45px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 700px) {
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">AURVEX</div>
+        <a href="/">← Back to Home</a>
+    </nav>
+
+    <main class="container">
+
+        <header class="heading">
+            <div class="eyebrow">LEARNING SYSTEM / 03</div>
+            <h1>Learning <span>Missions</span></h1>
+            <p class="subtitle">
+                Every skill is a new destination. Explore these learning
+                missions and build the knowledge needed for your career journey.
+            </p>
+        </header>
+
+<section class="learning-path-panel">
+    <h2>Generate Your Learning Path</h2>
+    <p>Select a career to discover the skills you should learn next.</p>
+
+    <label for="learningCareer">Choose Your Career</label>
+
+<label for="currentSkills">Your Existing Skills (comma-separated)</label>
+
+<input
+    type="text"
+    id="currentSkills"
+    placeholder="Example: Python, SQL, HTML"
+>
+
+    <select id="learningCareer">
+        <option value="">Select a career</option>
+        <option value="Python Developer">Python Developer</option>
+        <option value="AI Engineer">AI Engineer</option>
+        <option value="Web Developer">Web Developer</option>
+        <option value="Data Analyst">Data Analyst</option>
+    </select>
+
+    <button type="button" id="generatePath">
+        GENERATE LEARNING PATH
+    </button>
+
+    <div id="learningPathResult"></div>
+</section>
+
+        <section class="mission-grid">
+
+            <article class="mission-card">
+                <div class="mission-number">MISSION 01</div>
+                <div class="mission-icon">⌘</div>
+                <h2>Python Foundations</h2>
+                <p>
+                    Understand Python fundamentals, variables, data types,
+                    conditions, loops and functions.
+                </p>
+                <span class="mission-tag">PROGRAMMING</span>
+            </article>
+
+            <article class="mission-card">
+                <div class="mission-number">MISSION 02</div>
+                <div class="mission-icon">◈</div>
+                <h2>Data Exploration</h2>
+                <p>
+                    Learn how to work with datasets, understand information
+                    and discover useful patterns.
+                </p>
+                <span class="mission-tag">DATA SKILLS</span>
+            </article>
+
+            <article class="mission-card">
+                <div class="mission-number">MISSION 03</div>
+                <div class="mission-icon">✧</div>
+                <h2>AI Fundamentals</h2>
+                <p>
+                    Discover artificial intelligence concepts and explore
+                    the foundations of machine learning.
+                </p>
+                <span class="mission-tag">ARTIFICIAL INTELLIGENCE</span>
+            </article>
+
+            <article class="mission-card">
+                <div class="mission-number">MISSION 04</div>
+                <div class="mission-icon">⚡</div>
+                <h2>Build a Project</h2>
+                <p>
+                    Apply your knowledge by planning and developing a
+                    practical project that demonstrates your skills.
+                </p>
+                <span class="mission-tag">PROJECT DEVELOPMENT</span>
+            </article>
+
+        </section>
+
+        <p class="bottom-note">
+            Learn. Build. Demonstrate. Grow.<br>
+            Your next dimension begins with one mission.
+        </p>
+
+    </main>
+
+<script>
+document.getElementById("generatePath").addEventListener("click", async function () {
+
+    const career = document.getElementById("learningCareer").value;
+    const skills = document.getElementById("currentSkills").value;
+    const result = document.getElementById("learningPathResult");
+
+    if (!career) {
+        result.textContent = "Please select a career first.";
+        return;
+    }
+
+    result.textContent = "Generating your personalized learning path...";
+
+    try {
+        const response = await fetch("/api/learning-path", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                career: career,
+                skills: skills.split(",")
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            result.textContent = data.message || "Unable to generate learning path.";
+            return;
+        }
+
+        result.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = career + " Learning Path";
+        result.appendChild(heading);
+
+        const message = document.createElement("p");
+        message.textContent = data.message;
+        result.appendChild(message);
+
+        data.learning_path.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "path-item";
+
+            const title = document.createElement("h3");
+            title.textContent = "Mission " + item.step + ": " + item.skill;
+
+            const tip = document.createElement("p");
+            tip.textContent = item.tip;
+
+            card.append(title, tip);
+            result.appendChild(card);
+        });
+
+    } catch (error) {
+        result.textContent = "Unable to connect to the server. Please try again.";
+    }
+});
+</script>
+
+</body>
+</html>

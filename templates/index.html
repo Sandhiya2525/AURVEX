@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Your Career Intelligence Universe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #070916;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 15% 20%, #6d35d522, transparent 30%),
+                radial-gradient(circle at 85% 70%, #00d9ff12, transparent 30%);
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 7%;
+            background: #080a19dd;
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid #ffffff12;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #48e5f5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #b9bdd5;
+            text-decoration: none;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #48e5f5;
+        }
+
+        .nav-button {
+            padding: 12px 20px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(100deg, #8050ed, #28cfe9);
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-button:hover,
+        .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px #48e5f566;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 680px;
+            padding: 85px 7% 75px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .tagline {
+            display: inline-block;
+            color: #54e9f7;
+            background: #48e5f511;
+            border: 1px solid #48e5f544;
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 27px;
+        }
+
+        .hero h1 {
+            font-size: clamp(43px, 6vw, 76px);
+            line-height: 1.12;
+            font-weight: 900;
+            letter-spacing: -3px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #a88aff, #48e5f5);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #a7abc5;
+            line-height: 1.9;
+            font-size: 14px;
+            max-width: 490px;
+            margin: 25px 0 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button,
+        .secondary-button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 16px 25px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            color: white;
+            background: linear-gradient(100deg, #8050ed, #28cfe9);
+            box-shadow: 0 0 25px #8050ed44;
+        }
+
+        .secondary-button {
+            color: white;
+            border: 1px solid #ffffff33;
+            background: #ffffff08;
+        }
+
+        .secondary-button:hover {
+            border-color: #48e5f5;
+            color: #48e5f5;
+        }
+
+        /* GALAXY VISUAL */
+
+        .galaxy {
+            min-height: 470px;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .planet-system {
+            width: 390px;
+            height: 390px;
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .orbit {
+            position: absolute;
+            width: 360px;
+            height: 145px;
+            border: 1px solid #8f72ff66;
+            border-radius: 50%;
+            transform: rotate(-28deg);
+            animation: orbitGlow 4s ease-in-out infinite alternate;
+        }
+
+        .orbit.two {
+            width: 420px;
+            height: 180px;
+            transform: rotate(48deg);
+            border-color: #48e5f544;
+        }
+
+        .orbit.three {
+            width: 310px;
+            height: 310px;
+            transform: rotate(65deg);
+            border-color: #a78bff33;
+        }
+
+        .main-planet {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 30% 25%, #d3c4ff, #9565ff 35%, #43228d 75%);
+            box-shadow:
+                0 0 35px #9565ff,
+                0 0 90px #9565ff66,
+                inset -18px -15px 35px #160c3d;
+            font-size: 43px;
+            font-weight: 900;
+            position: relative;
+            z-index: 2;
+            animation: floatPlanet 5s ease-in-out infinite;
+        }
+
+        .main-planet span {
+            text-shadow: 0 0 20px white;
+        }
+
+        .skill-orb {
+            position: absolute;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            background: linear-gradient(145deg, #25205a, #10152c);
+            border: 1px solid #48e5f5aa;
+            box-shadow: 0 0 25px #48e5f544;
+            animation: floatPlanet 4s ease-in-out infinite;
+        }
+
+        .orb-one {
+            width: 66px;
+            height: 66px;
+            top: 25px;
+            left: 45px;
+        }
+
+        .orb-two {
+            width: 75px;
+            height: 75px;
+            bottom: 30px;
+            right: 20px;
+            animation-delay: 1s;
+        }
+
+        .orb-three {
+            width: 58px;
+            height: 58px;
+            top: 65px;
+            right: 5px;
+            animation-delay: 2s;
+        }
+
+        .orb-four {
+            width: 62px;
+            height: 62px;
+            bottom: 40px;
+            left: 25px;
+            animation-delay: 1.5s;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #48e5f5;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .star-one { top: 12%; left: 20%; }
+        .star-two { top: 25%; right: 12%; }
+        .star-three { bottom: 15%; left: 15%; }
+        .star-four { bottom: 22%; right: 25%; }
+
+        /* SECTION */
+
+        .section {
+            padding: 85px 7%;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #48e5f5;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+
+        .section h2 {
+            font-size: clamp(30px, 4vw, 45px);
+            margin: 18px 0;
+        }
+
+        .section-description {
+            color: #999eb9;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin: 0 auto 45px;
+        }
+
+        /* FEATURE CARDS */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            text-align: left;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #171a35, #0e1123);
+            border: 1px solid #ffffff15;
+            text-decoration: none;
+            color: white;
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-9px);
+            border-color: #9565ff;
+            box-shadow: 0 12px 35px #9565ff22;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #9565ff22;
+            border: 1px solid #9565ff55;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: #a5a9c1;
+            line-height: 1.8;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #48e5f5;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* BOTTOM CTA */
+
+        .cta {
+            margin: 30px 7% 80px;
+            padding: 65px 25px;
+            border: 1px solid #9565ff55;
+            border-radius: 25px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, #9565ff33, transparent 60%),
+                #11142a;
+        }
+
+        .cta h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #a5a9c1;
+            font-size: 13px;
+            margin-bottom: 27px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 7%;
+            border-top: 1px solid #ffffff12;
+            color: #777d9c;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        footer span {
+            color: #48e5f5;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes floatPlanet {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-13px); }
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.3; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes orbitGlow {
+            from { opacity: 0.45; }
+            to { opacity: 1; }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 65px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .galaxy {
+                min-height: 420px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .hero {
+                padding: 55px 5%;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .planet-system {
+                transform: scale(0.78);
+            }
+
+            .galaxy {
+                min-height: 340px;
+                overflow: hidden;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 65px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">AURVEX<span>.</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/universe">Skill Universe</a>
+            <a href="/career">Career Orbit</a>
+            <a href="/scanner">Skill Scanner</a>
+            <a href="/missions">Missions</a>
+            <a href="/resume">Resume AI</a>
+            <a href="/proof">Proof of Skill</a>
+        </div>
+
+        <a href="/universe" class="nav-button">Explore ↗</a>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tagline">
+                ✦ YOUR CAREER INTELLIGENCE UNIVERSE
+            </div>
+
+            <h1>
+                Discover Your<br>
+                <span class="gradient-text">Next Dimension.</span>
+            </h1>
+
+            <p>
+                Explore your skills, discover career possibilities,
+                identify skill gaps and create your learning journey
+                with AURVEX — your personal career intelligence universe.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/universe" class="primary-button">
+                    Start Your Journey ↗
+                </a>
+
+                <a href="#features" class="secondary-button">
+                    Explore Features
+                </a>
+            </div>
+
+        </div>
+
+        <div class="galaxy">
+
+            <div class="planet-system">
+
+                <div class="orbit"></div>
+                <div class="orbit two"></div>
+                <div class="orbit three"></div>
+
+                <div class="main-planet">
+                    <span>A</span>
+                </div>
+
+                <div class="skill-orb orb-one">PY</div>
+                <div class="skill-orb orb-two">AI</div>
+                <div class="skill-orb orb-three">ML</div>
+                <div class="skill-orb orb-four">WEB</div>
+
+            </div>
+
+            <div class="star star-one"></div>
+            <div class="star star-two"></div>
+            <div class="star star-three"></div>
+            <div class="star star-four"></div>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="features">
+
+        <div class="section-label">EXPLORE YOUR POTENTIAL</div>
+
+        <h2>
+            Your Future. <span class="gradient-text">Your Universe.</span>
+        </h2>
+
+        <p class="section-description">
+            Discover the tools that help you understand your skills,
+            explore career opportunities and plan your next steps.
+        </p>
+
+        <div class="feature-grid">
+
+            <a href="/universe" class="feature-card">
+                <div class="feature-icon">🌌</div>
+                <h3>Skill Universe</h3>
+                <p>
+                    Explore an interactive universe of skills and
+                    discover new areas of learning.
+                </p>
+                <span class="card-link">Explore Universe ↗</span>
+            </a>
+
+            <a href="/career" class="feature-card">
+                <div class="feature-icon">🪐</div>
+                <h3>Career Orbit</h3>
+                <p>
+                    Explore career paths and understand the skills
+                    needed for different opportunities.
+                </p>
+                <span class="card-link">Discover Careers ↗</span>
+            </a>
+
+            <a href="/scanner" class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Skill Gap Scanner</h3>
+                <p>
+                    Compare your current skills with career
+                    requirements and identify areas to improve.
+                </p>
+                <span class="card-link">Scan Skills ↗</span>
+            </a>
+
+            <a href="/missions" class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Learning Missions</h3>
+                <p>
+                    Explore structured learning missions and
+                    take the next step in your journey.
+                </p>
+                <span class="card-link">View Missions ↗</span>
+            </a>
+
+            <a href="/resume" class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Resume Intelligence</h3>
+                <p>
+                    Analyze your resume, identify skills and
+                    receive career-based improvement suggestions.
+                </p>
+                <span class="card-link">Analyze Resume ↗</span>
+            </a>
+
+            <a href="/proof" class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Proof of Skill</h3>
+                <p>
+                    Submit your project evidence to demonstrate
+                    the skills you have developed.
+                </p>
+                <span class="card-link">Submit Evidence ↗</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="cta">
+
+        <h2>
+            Ready to Explore Your <span class="gradient-text">Potential?</span>
+        </h2>
+
+        <p>
+            Your next opportunity begins with understanding your skills.
+        </p>
+
+        <a href="/universe" class="primary-button">
+            Enter AURVEX ↗
+        </a>
+
+    </section>
+
+    <footer>
+        <p>
+            © 2026 <span>AURVEX</span> |
+            Your Potential. Your Next Dimension.
+        </p>
+    </footer>
+
+</body>
+</html>

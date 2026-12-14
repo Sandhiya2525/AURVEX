@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Student Performance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Student Performance Prediction</h1>
+        <p>Select a registered student and enter their academic details.</p>
+
+        {% if students %}
+        <label for="studentSelect">Select Registered Student</label>
+       <select id="studentSelect">
+    <option value="">Choose a student</option>
+    {% for student in students %}
+    <option value="{{ student.id|e }}" data-name="{{ student.name|e }}">
+        {{ student.name }} — {{ student.department }}
+    </option>
+    {% endfor %}
+</select>
+        {% else %}
+        <p>No registered students found. Please register a student first.</p>
+        {% endif %}
+
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName"
+               placeholder="Student name"
+               {% if students %}readonly{% endif %} required>
+
+        <label for="score">Previous Exam Score (%)</label>
+        <input type="number" id="score" min="0" max="100" required>
+
+        <label for="attendance">Attendance (%)</label>
+        <input type="number" id="attendance" min="0" max="100" required>
+
+        <label for="assignments">Assignment Completion (%)</label>
+        <input type="number" id="assignments" min="0" max="100" required>
+
+        <button type="button" onclick="predictPerformance()">
+            Predict Performance
+        </button>
+
+        <div id="result"></div>
+
+        <p>
+            <small>
+                This is a rule-based estimate, not a validated AI prediction.
+            </small>
+        </p>
+    </main>
+
+    <script>
+        const studentSelect = document.getElementById("studentSelect");
+        const studentName = document.getElementById("studentName");
+
+       if (studentSelect) {
+    studentSelect.addEventListener("change", function () {
+        const selectedOption = this.options[this.selectedIndex];
+
+        studentName.value =
+            selectedOption.getAttribute("data-name") || "";
+    });
+}
+        async function predictPerformance() {
+    const studentSelect = document.getElementById("studentSelect");
+    const studentName = document.getElementById("studentName");
+    const result = document.getElementById("result");
+
+    const studentId = studentSelect ? studentSelect.value : "";
+
+    const score = Number(document.getElementById("score").value);
+    const attendance = Number(document.getElementById("attendance").value);
+    const assignments = Number(document.getElementById("assignments").value);
+
+    if (!studentId || !studentName.value.trim()) {
+        result.textContent = "Please select a registered student.";
+        return;
+    }
+
+    const inputs = [
+        document.getElementById("score").value,
+        document.getElementById("attendance").value,
+        document.getElementById("assignments").value
+    ];
+
+    if (inputs.some(value => value.trim() === "") ||
+        ![score, attendance, assignments].every(
+            value => Number.isFinite(value) && value >= 0 && value <= 100
+        )) {
+        result.textContent = "Enter valid values between 0 and 100.";
+        return;
+    }
+
+    result.textContent = "Saving performance...";
+
+    try {
+        const response = await fetch("/api/save-performance", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                student_id: studentId,
+                score: score,
+                attendance: attendance,
+                assignments: assignments
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to save performance.");
+        }
+
+        result.textContent =
+            studentName.value + " — " +
+            data.performance + "% : " +
+            data.category +
+            " | " + data.message;
+
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+            
+    </script>
+
+</body>
+</html>

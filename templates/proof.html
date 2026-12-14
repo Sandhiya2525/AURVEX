@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Proof of Skill</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #08091b;
+            color: #f5f4ff;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 20%, #6736b52b, transparent 35%),
+                radial-gradient(circle at 85% 80%, #00cfff20, transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        nav {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff15;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            color: #a58aff;
+            letter-spacing: 3px;
+            font-size: 22px;
+        }
+
+        nav a {
+            color: #c7c4e4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 55px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #50dfff;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 43px);
+            margin-bottom: 14px;
+        }
+
+        h1 span {
+            color: #a58aff;
+        }
+
+        .subtitle {
+            color: #aaa8c8;
+            line-height: 1.7;
+        }
+
+        .proof-panel {
+            background: linear-gradient(145deg, #191a37, #101126);
+            border: 1px solid #7770b055;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 15px 45px #00000030;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            color: #dcd9f6;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            background: #0c0d22;
+            border: 1px solid #7770b066;
+            border-radius: 9px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #50dfff;
+            box-shadow: 0 0 12px #50dfff18;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 115px;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #77758f;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #9675ff, #42dfff);
+            color: #08091b;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            box-shadow: 0 0 25px #50dfff55;
+            transform: translateY(-2px);
+        }
+
+        #proofResult {
+            margin-top: 20px;
+            color: #50dfff;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .note {
+            text-align: center;
+            color: #8f8da9;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .proof-panel {
+                padding: 22px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">AURVEX</div>
+        <a href="/">← Back to Home</a>
+    </nav>
+
+    <main class="container">
+
+        <header class="heading">
+            <div class="eyebrow">SKILL VERIFICATION / 04</div>
+            <h1>Proof of <span>Skill</span></h1>
+            <p class="subtitle">
+                Showcase what you have built. Submit your project details
+                as evidence of the skills you have developed.
+            </p>
+        </header>
+
+        <section class="proof-panel">
+
+            <h2 class="section-title">Submit Your Project</h2>
+
+            <form id="proofForm">
+
+                <div class="field">
+                    <label for="projectName">Project Name *</label>
+                    <input
+                        type="text"
+                        id="projectName"
+                        placeholder="Enter your project name"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="skillName">Skill Demonstrated *</label>
+                    <select id="skillName" required>
+                        <option value="">Select a skill</option>
+                        <option value="Python">Python</option>
+                        <option value="Java">Java</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="Machine Learning">Machine Learning</option>
+                        <option value="Data Analysis">Data Analysis</option>
+                        <option value="SQL">SQL</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="projectDescription">Project Description *</label>
+                    <textarea
+                        id="projectDescription"
+                        placeholder="Explain what your project does and how you used this skill..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="projectLink">Project URL (Optional)</label>
+                    <input
+                        type="url"
+                        id="projectLink"
+                        placeholder="https://github.com/your-project"
+                    >
+                </div>
+
+                <button type="submit">SUBMIT PROJECT EVIDENCE →</button>
+
+            </form>
+
+            <div id="proofResult"></div>
+
+        </section>
+
+        <p class="note">
+            Submissions are currently prototype demonstrations.
+            A real verification workflow will require backend storage
+            and a reviewer process.
+        </p>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='proof.js') }}"></script>
+
+</body>
+</html>

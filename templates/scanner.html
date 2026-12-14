@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Skill Gap Scanner</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #08091b;
+            color: #f5f4ff;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 20%, #6736b52b, transparent 35%),
+                radial-gradient(circle at 85% 80%, #00cfff20, transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        nav {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #ffffff15;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            color: #a58aff;
+            letter-spacing: 3px;
+            font-size: 22px;
+        }
+
+        nav a {
+            color: #c7c4e4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 55px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #50dfff;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 43px);
+            margin-bottom: 14px;
+        }
+
+        h1 span {
+            color: #a58aff;
+        }
+
+        .subtitle {
+            color: #aaa8c8;
+            line-height: 1.7;
+        }
+
+        .scanner-panel {
+            background: linear-gradient(145deg, #191a37, #101126);
+            border: 1px solid #7770b055;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 15px 45px #00000030;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            margin-bottom: 18px;
+            color: #e6e2ff;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 9px;
+            border: 1px solid #7770b066;
+            background: #0c0d22;
+            color: white;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .skill-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #252444;
+            border: 1px solid #7770b033;
+            color: #dedbfa;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .skill-option:hover {
+            border-color: #50dfff;
+            background: #302b55;
+        }
+
+        .skill-option input {
+            accent-color: #a58aff;
+            width: 16px;
+            height: 16px;
+        }
+
+        #scanButton {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #9675ff, #42dfff);
+            color: #08091b;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #scanButton:hover {
+            box-shadow: 0 0 25px #50dfff55;
+            transform: translateY(-2px);
+        }
+
+        #scanResult {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #0c0d22;
+            border: 1px solid #7770b044;
+            color: #d9d6f5;
+            line-height: 1.8;
+        }
+
+        #scanResult:empty {
+            display: none;
+        }
+
+        #scanResult h2,
+        #scanResult h3 {
+            color: #50dfff;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scanner-panel {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">AURVEX</div>
+        <a href="/">← Back to Home</a>
+    </nav>
+
+    <main class="container">
+
+        <header class="heading">
+            <div class="eyebrow">INTELLIGENCE SYSTEM / 02</div>
+            <h1>Skill Gap <span>Scanner</span></h1>
+            <p class="subtitle">
+                Identify your current skills and discover the skills
+                you need to develop for your chosen career.
+            </p>
+        </header>
+
+        <section class="scanner-panel">
+
+            <h2 class="section-title">01 / Select Your Career</h2>
+
+            <select id="careerSelect">
+                <option value="">Choose a career path</option>
+                <option value="python">Python Developer</option>
+                <option value="ai">AI Engineer</option>
+                <option value="web">Web Developer</option>
+                <option value="data">Data Analyst</option>
+            </select>
+
+            <h2 class="section-title">02 / Select Your Skills</h2>
+
+            <div class="skill-grid">
+
+                <label class="skill-option">
+                    <input type="checkbox" value="Python">
+                    Python
+                </label>
+
+                <label class="skill-option">
+                    <input type="checkbox" value="AI">
+                    Artificial Intelligence
+                </label>
+
+                <label class="skill-option">
+                    <input type="checkbox" value="Machine Learning">
+                    Machine Learning
+                </label>
+
+                <label class="skill-option">
+                    <input type="checkbox" value="HTML">
+                    HTML
+                </label>
+
+                <label class="skill-option">
+                    <input type="checkbox" value="CSS">
+                    CSS
+                </label>
+
+                <label class="skill-option">
+                    <input type="checkbox" value="JavaScript">
+                    JavaScript
+                </label>
+
+                <label class="skill-option">
+                    <input type="checkbox" value="Data Analysis">
+                    Data Analysis
+                </label>
+
+            </div>
+
+            <button type="button" id="scanButton">
+                SCAN MY SKILLS →
+            </button>
+
+            <div id="scanResult"></div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='scanner.js') }}"></script>
+
+</body>
+</html>

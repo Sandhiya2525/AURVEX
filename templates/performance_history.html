@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Performance History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .history-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+        .history-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(0,220,255,0.25);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        .history-card h3 { color: #00eaff; }
+        .history-card p { margin: 8px 0; }
+        .empty-message { padding: 25px; text-align: center; }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #00eaff;
+        }
+    </style>
+</head>
+<body>
+    <main class="history-container">
+        <h1>Performance History</h1>
+        <p>Review previously saved student performance records.</p>
+
+        {% if records %}
+            {% for record in records %}
+                <section class="history-card">
+                    <h3>{{ record.get('student_name', 'Unknown Student') }}</h3>
+                    <p>Exam Score: {{ record.get('exam_score', 0) }}%</p>
+                    <p>Attendance: {{ record.get('attendance', 0) }}%</p>
+                    <p>Assignment Score: {{ record.get('assignments', 0) }}%</p>
+                    <p>Overall Performance: {{ record.get('performance', 0) }}%</p>
+                    <p>Category: {{ record.get('category', 'Not available') }}</p>
+                    <p>Saved At: {{ record.get('created_at', 'Not available') }}</p>
+                </section>
+            {% endfor %}
+        {% else %}
+            <div class="history-card empty-message">
+                <h3>No Performance Records Yet</h3>
+                <p>Save a student performance prediction to see it here.</p>
+            </div>
+        {% endif %}
+
+        <a class="back-link" href="{{ url_for('performance') }}">← Back to Performance Prediction</a>
+    </main>
+</body>
+</html>

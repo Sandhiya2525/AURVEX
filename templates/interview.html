@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Interview Preparation</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #09091c;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #17172f;
+            border: 1px solid #51418a;
+            border-radius: 18px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #a98aff;
+        }
+
+        .description {
+            text-align: center;
+            color: #c7c3df;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            color: #65dff5;
+        }
+
+        select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin-top: 8px;
+            background: #101025;
+            border: 1px solid #51418a;
+            border-radius: 8px;
+            color: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 13px 20px;
+            margin-top: 20px;
+            background: linear-gradient(90deg, #7855ed, #16c9e8);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .question-card {
+            margin-top: 25px;
+            padding: 20px;
+            background: #22213f;
+            border-radius: 12px;
+            border: 1px solid #48416e;
+        }
+
+        .question-card h3 {
+            color: #65dff5;
+        }
+
+        .answer {
+            display: none;
+            color: #d1cce9;
+            line-height: 1.7;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 15px;
+            color: #9de8c5;
+            line-height: 1.6;
+        }
+
+        .small-button {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI INTERVIEW PREPARATION</h1>
+
+    <p class="description">
+        Practice career-related interview questions and
+        review suggested answers.
+    </p>
+
+    <label>Select Your Career</label>
+
+    <select id="career">
+        <option value="python">Python Developer</option>
+        <option value="ai">AI Engineer</option>
+        <option value="web">Web Developer</option>
+        <option value="data">Data Analyst</option>
+    </select>
+
+    <button onclick="loadQuestions()">START INTERVIEW PRACTICE</button>
+
+    <div id="questions"></div>
+
+</div>
+
+<script>
+    const questionBank = {
+        python: [
+            {
+                question: "What is Python?",
+                answer: "Python is a high-level, interpreted programming language known for its readable syntax and wide range of applications."
+            },
+            {
+                question: "What is a Python list?",
+                answer: "A list is an ordered, mutable collection that can store multiple values."
+            },
+            {
+                question: "What is the difference between a list and a tuple?",
+                answer: "A list is mutable, whereas a tuple is immutable after creation."
+            }
+        ],
+
+        ai: [
+            {
+                question: "What is Artificial Intelligence?",
+                answer: "Artificial Intelligence is a field of computing that develops systems capable of performing tasks that normally require human intelligence."
+            },
+            {
+                question: "What is Machine Learning?",
+                answer: "Machine Learning is a branch of AI in which systems learn patterns from data to make predictions or decisions."
+            },
+            {
+                question: "What is a training dataset?",
+                answer: "A training dataset is the data used to teach a machine learning model to identify patterns."
+            }
+        ],
+
+        web: [
+            {
+                question: "What is HTML?",
+                answer: "HTML is the markup language used to structure content on web pages."
+            },
+            {
+                question: "What is CSS?",
+                answer: "CSS is used to style web pages, including colors, layouts, fonts and spacing."
+            },
+            {
+                question: "What is JavaScript?",
+                answer: "JavaScript is a programming language used to add interactivity and dynamic behavior to websites."
+            }
+        ],
+
+        data: [
+            {
+                question: "What is Data Analysis?",
+                answer: "Data Analysis is the process of inspecting, cleaning and interpreting data to discover useful information."
+            },
+            {
+                question: "What is data visualization?",
+                answer: "Data visualization represents information through charts, graphs and other visual formats."
+            },
+            {
+                question: "What is SQL?",
+                answer: "SQL is a language used to manage and query data in relational databases."
+            }
+        ]
+    };
+
+    function loadQuestions() {
+        const career = document.getElementById("career").value;
+        const container = document.getElementById("questions");
+
+        container.innerHTML = "";
+
+        questionBank[career].forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Question " + (index + 1);
+
+            const question = document.createElement("p");
+            question.textContent = item.question;
+
+            const textarea = document.createElement("textarea");
+            textarea.placeholder = "Type your answer here...";
+
+            const answer = document.createElement("p");
+            answer.className = "answer";
+            answer.textContent = "Suggested answer: " + item.answer;
+
+            const feedback = document.createElement("p");
+            feedback.className = "feedback";
+
+            const showButton = document.createElement("button");
+            showButton.className = "small-button";
+            showButton.textContent = "SHOW SUGGESTED ANSWER";
+
+            showButton.addEventListener("click", function() {
+                answer.style.display =
+                    answer.style.display === "block" ? "none" : "block";
+            });
+
+            const reviewButton = document.createElement("button");
+            reviewButton.className = "small-button";
+            reviewButton.textContent = "REVIEW MY ANSWER";
+
+            
+reviewButton.addEventListener("click", async function() {
+    const studentAnswer = textarea.value.trim();
+
+    if (!studentAnswer) {
+        feedback.style.display = "block";
+        feedback.textContent = "Please write your answer before reviewing.";
+        return;
+    }
+
+    feedback.style.display = "block";
+    feedback.textContent = "Evaluating your answer...";
+
+    reviewButton.disabled = true;
+
+    try {
+        const response = await fetch("/api/evaluate-interview", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: item.question,
+                answer: studentAnswer
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            feedback.textContent = data.message || "Evaluation failed.";
+            return;
+        }
+
+        feedback.replaceChildren();
+
+        const score = document.createElement("h3");
+        score.textContent = "Coverage Score: " + data.score + "%";
+        feedback.appendChild(score);
+
+        const level = document.createElement("p");
+        level.textContent = data.feedback_level;
+        feedback.appendChild(level);
+
+        const matched = document.createElement("p");
+        matched.textContent =
+            "Keywords covered: " +
+            (data.matched_keywords.join(", ") || "None");
+        feedback.appendChild(matched);
+
+        const missing = document.createElement("p");
+        missing.textContent =
+            "Keywords to improve: " +
+            (data.missing_keywords.join(", ") || "None");
+        feedback.appendChild(missing);
+
+        const suggestions = document.createElement("p");
+        suggestions.textContent =
+            "Suggestions: " + data.suggestions.join(" ");
+        feedback.appendChild(suggestions);
+
+        const note = document.createElement("small");
+        note.textContent = data.message;
+        feedback.appendChild(note);
+
+    } catch (error) {
+        feedback.textContent =
+            "Unable to connect to the server. Please try again.";
+    } finally {
+        reviewButton.disabled = false;
+    }
+});
+
+
+            card.appendChild(heading);
+            card.appendChild(question);
+            card.appendChild(textarea);
+            card.appendChild(showButton);
+            card.appendChild(reviewButton);
+            card.appendChild(answer);
+            card.appendChild(feedback);
+
+            container.appendChild(card);
+        });
+    }
+</script>
+
+</body>
+</html>

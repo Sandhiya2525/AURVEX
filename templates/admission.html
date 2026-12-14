@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURVEX | Admission Assistant</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #09091c;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 30px;
+            background: #17172f;
+            border: 1px solid #51418a;
+            border-radius: 18px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #a98aff;
+        }
+
+        .description {
+            text-align: center;
+            color: #c7c3df;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            color: #65dff5;
+        }
+
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin-top: 8px;
+            background: #101025;
+            border: 1px solid #51418a;
+            border-radius: 8px;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: linear-gradient(90deg, #7855ed, #16c9e8);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #22213f;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        #result h2 {
+            color: #65dff5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI ADMISSION ASSISTANT</h1>
+
+    <p class="description">
+        Explore basic course eligibility and receive
+        admission guidance through AURVEX.
+    </p>
+
+    <form id="admissionForm">
+
+        <label>Student Name</label>
+        <input type="text" id="studentName" required>
+
+        <label>Highest Qualification</label>
+        <select id="qualification" required>
+            <option value="">Select Qualification</option>
+            <option value="12">12th Standard</option>
+            <option value="diploma">Diploma</option>
+            <option value="ug">Undergraduate Degree</option>
+        </select>
+
+        <label>Percentage / CGPA Percentage Equivalent</label>
+        <input type="number" id="percentage" min="0" max="100" step="0.1" required>
+
+        <label>Interested Course</label>
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+            <option value="BCA">BCA</option>
+            <option value="MCA">MCA</option>
+            <option value="M.Tech">M.Tech</option>
+        </select>
+
+        <button type="submit">CHECK ADMISSION GUIDANCE</button>
+
+    </form>
+
+    <div id="result" role="status"></div>
+
+</div>
+
+<script>
+    document.getElementById("admissionForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("studentName").value.trim();
+        const qualification = document.getElementById("qualification").value;
+        const percentage = Number(document.getElementById("percentage").value);
+        const course = document.getElementById("course").value;
+
+        if (!name || !qualification || !course ||
+            !Number.isFinite(percentage) ||
+            percentage < 0 || percentage > 100) {
+            alert("Please enter valid information.");
+            return;
+        }
+
+        const undergraduateCourses = [
+            "B.Tech",
+            "B.Sc Computer Science",
+            "BCA"
+        ];
+
+        const postgraduateCourses = [
+            "MCA",
+            "M.Tech"
+        ];
+
+        let guidance;
+
+        if (
+            undergraduateCourses.includes(course) &&
+            (qualification === "12" || qualification === "diploma")
+        ) {
+            guidance = "Your qualification may be relevant for this undergraduate course. Check the institution's official subject and eligibility requirements.";
+        } else if (
+            postgraduateCourses.includes(course) &&
+            qualification === "ug"
+        ) {
+            guidance = "Your undergraduate qualification may be relevant for this postgraduate course. Check the institution's required degree and subject criteria.";
+        } else {
+            guidance = "Your selected qualification may not match the usual study level for this course. Contact the institution to confirm eligible entry routes.";
+        }
+
+        const result = document.getElementById("result");
+
+        result.style.display = "block";
+
+        result.innerHTML = `
+            <h2>Admission Guidance</h2>
+            <p><strong>Student:</strong> ${escapeHTML(name)}</p>
+            <p><strong>Selected Course:</strong> ${escapeHTML(course)}</p>
+            <p><strong>Entered Percentage:</strong> ${percentage}%</p>
+            <p><strong>Guidance:</strong> ${guidance}</p>
+            <p><small>This is preliminary guidance, not an official admission eligibility decision. Requirements vary by institution and admission year.</small></p>
+        `;
+    });
+
+    function escapeHTML(value) {
+        const element = document.createElement("span");
+        element.textContent = value;
+        return element.innerHTML;
+    }
+</script>
+
+</body>
+</html>
